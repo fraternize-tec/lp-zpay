@@ -1,3 +1,14 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidade",
+  description:
+    "Conheça a Política de Privacidade do aplicativo Zpay, desenvolvido pela Fraternize.",
+  alternates: {
+    canonical: "/privacidade",
+  },
+};
+
 export default function Privacidade() {
   return (
     <main style={{ maxWidth: 800, margin: "0 auto", padding: "40px 20px", lineHeight: 1.6 }}>

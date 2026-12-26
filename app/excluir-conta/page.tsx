@@ -1,6 +1,12 @@
-export const metadata = {
-  title: "Exclusão de conta — ZPay",
-  description: "Saiba como solicitar a exclusão da sua conta e dados no aplicativo ZPay.",
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Exclusão de Conta",
+  description:
+    "Saiba como solicitar a exclusão da sua conta e dados no aplicativo Zpay.",
+  alternates: {
+    canonical: "/excluir-conta",
+  },
 };
 
 export default function ExcluirContaPage() {
