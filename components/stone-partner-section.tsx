@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
+import { m, type Variants } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/brand-icons";
+import { trackEvent } from "@/lib/analytics";
 
 const STONE_PARTNER_URL = "https://partner.stone.com.br/";
 
@@ -85,7 +86,7 @@ export function StonePartnerSection({
       id="stone-partner"
       className="scroll-mt-20 mx-auto max-w-6xl px-4 pt-24 sm:px-6"
     >
-      <motion.div
+      <m.div
         variants={fadeUp}
         initial="hidden"
         whileInView="show"
@@ -134,6 +135,11 @@ export function StonePartnerSection({
                   href={STONE_PARTNER_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("stone_partner_click", {
+                      location: "stone_section_partner_link",
+                    })
+                  }
                   className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-[#D5E6E2] underline-offset-4 transition hover:text-white hover:underline"
                 >
                   Conheça o Stone Partner Program
@@ -151,6 +157,9 @@ export function StonePartnerSection({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("whatsapp_click", { location: "stone_section" })
+                  }
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   Quero usar na maquininha Stone
@@ -180,7 +189,7 @@ export function StonePartnerSection({
             ))}
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

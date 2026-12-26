@@ -5,7 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
-  motion,
+  LazyMotion,
+  domAnimation,
+  m,
   useScroll,
   useTransform,
   type Variants,
@@ -34,6 +36,7 @@ import {
   StonePartnerLogo,
   StonePartnerSection,
 } from "@/components/stone-partner-section";
+import { trackEvent } from "@/lib/analytics";
 import { getFaqItems } from "@/lib/faq-data";
 
 const WHATSAPP_PHONE = "5561998159083";
@@ -223,6 +226,7 @@ export default function ZpayLanding({
   const phoneY = useTransform(scrollYProgress, [0, 1], [0, -40]);
 
   return (
+    <LazyMotion features={domAnimation} strict>
     <div className="min-h-screen bg-[#F7F5F2] text-[#002B36] selection:bg-[#CC5500]/20 selection:text-[#002B36]">
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#00232C]/90 backdrop-blur-md">
@@ -272,6 +276,9 @@ export default function ZpayLanding({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Seguir Zpay no Instagram"
+              onClick={() =>
+                trackEvent("instagram_click", { location: "header" })
+              }
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3.5 text-sm font-medium text-white transition hover:border-white/30 hover:bg-white/10"
             >
               <InstagramIcon className="h-4 w-4 text-[#F48A42]" />
@@ -282,7 +289,14 @@ export default function ZpayLanding({
               asChild
               className="h-10 rounded-xl bg-[#CC5500] px-4 font-heading text-sm font-semibold text-white shadow-md shadow-[#CC5500]/25 transition hover:bg-[#B84B00]"
             >
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackEvent("whatsapp_click", { location: "header" })
+                }
+              >
                 <WhatsAppIcon className="h-4 w-4" />
                 Solicitar demo
               </a>
@@ -295,6 +309,9 @@ export default function ZpayLanding({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram da Zpay"
+              onClick={() =>
+                trackEvent("instagram_click", { location: "mobile_header" })
+              }
               className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:bg-white/10"
             >
               <InstagramIcon className="h-4 w-4 text-[#F48A42]" />
@@ -318,7 +335,7 @@ export default function ZpayLanding({
         {/* MOBILE DRAWER */}
         <AnimatePresence>
           {mobileMenuOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -345,6 +362,11 @@ export default function ZpayLanding({
                       href={WHATSAPP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("whatsapp_click", {
+                          location: "mobile_menu",
+                        })
+                      }
                     >
                       <WhatsAppIcon className="h-4 w-4" />
                       Falar no WhatsApp
@@ -359,6 +381,11 @@ export default function ZpayLanding({
                       href={INSTAGRAM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent("instagram_click", {
+                          location: "mobile_menu",
+                        })
+                      }
                     >
                       <InstagramIcon className="h-4 w-4 text-[#F48A42]" />
                       Seguir {INSTAGRAM_HANDLE}
@@ -366,7 +393,7 @@ export default function ZpayLanding({
                   </Button>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </header>
@@ -382,7 +409,7 @@ export default function ZpayLanding({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_55%,transparent_100%)]"
           />
-          <motion.div
+          <m.div
             style={{ y: yGlow }}
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-1/2 h-[520px] w-[520px] translate-x-1/2 rounded-full bg-[#CC5500]/20 blur-[120px] lg:right-12 lg:translate-x-0"
@@ -390,12 +417,7 @@ export default function ZpayLanding({
 
           <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
             {/* Hero Copy */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="show"
-              className="text-center lg:col-span-7 lg:text-left"
-            >
+            <div className="text-center lg:col-span-7 lg:text-left">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#CC5500]/40 bg-[#CC5500]/15 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#FFB480] sm:text-sm">
                 <Sparkles className="h-3.5 w-3.5 text-[#F48A42]" />
                 Sistema Cashless com QR Code para Eventos
@@ -422,6 +444,9 @@ export default function ZpayLanding({
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("whatsapp_click", { location: "hero" })
+                    }
                   >
                     <WhatsAppIcon className="h-5 w-5" />
                     Quero conhecer o Zpay
@@ -470,13 +495,10 @@ export default function ZpayLanding({
                   </a>
                 </div>
               )}
-            </motion.div>
+            </div>
 
             {/* Hero App Mockup */}
-            <motion.div
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.12, ease: "easeOut" }}
+            <m.div
               style={{ y: phoneY }}
               className="relative mx-auto flex justify-center lg:col-span-5 lg:justify-end"
             >
@@ -525,7 +547,7 @@ export default function ZpayLanding({
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -558,7 +580,7 @@ export default function ZpayLanding({
           id="como-funciona"
           className="scroll-mt-20 mx-auto max-w-6xl px-4 py-24 sm:px-6"
         >
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
@@ -575,11 +597,11 @@ export default function ZpayLanding({
               Um fluxo pensado para reduzir filas, evitar erros de caixa e dar
               tranquilidade para toda a organização.
             </p>
-          </motion.div>
+          </m.div>
 
           <div className="relative mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {displayedSteps.map((step, i) => (
-              <motion.div
+              <m.div
                 key={step.number}
                 variants={fadeUp}
                 initial="hidden"
@@ -600,7 +622,7 @@ export default function ZpayLanding({
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4F656D]">
                   {step.desc}
                 </p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </section>
@@ -611,7 +633,7 @@ export default function ZpayLanding({
           className="scroll-mt-20 border-y border-[#E8E2D9] bg-white/70 py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <motion.div
+            <m.div
               variants={fadeUp}
               initial="hidden"
               whileInView="show"
@@ -628,11 +650,11 @@ export default function ZpayLanding({
                 Mais agilidade para quem consome, mais facilidade para quem
                 atende e controle total para quem organiza.
               </p>
-            </motion.div>
+            </m.div>
 
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {benefits.map((b, i) => (
-                <motion.div
+                <m.div
                   key={b.title}
                   variants={fadeUp}
                   initial="hidden"
@@ -653,12 +675,12 @@ export default function ZpayLanding({
                       </p>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
             {/* Event Types Strip */}
-            <motion.div
+            <m.div
               variants={fadeUp}
               initial="hidden"
               whileInView="show"
@@ -678,7 +700,7 @@ export default function ZpayLanding({
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
@@ -692,7 +714,7 @@ export default function ZpayLanding({
           id="quem-somos"
           className="scroll-mt-20 mx-auto max-w-6xl px-4 pt-24 sm:px-6"
         >
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
@@ -756,6 +778,9 @@ export default function ZpayLanding({
                     href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("instagram_click", { location: "about" })
+                    }
                     className="inline-flex items-center gap-2 rounded-2xl border border-[#E6E0D6] bg-white px-4 py-2.5 text-sm font-medium text-[#002B36] transition hover:border-[#CC5500]/40 hover:bg-[#FAF8F5]"
                   >
                     <InstagramIcon className="h-4 w-4 text-[#CC5500]" />
@@ -785,7 +810,7 @@ export default function ZpayLanding({
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </section>
 
         {/* FAQ ACCORDION */}
@@ -793,7 +818,7 @@ export default function ZpayLanding({
           id="duvidas"
           className="scroll-mt-20 mx-auto max-w-4xl px-4 py-24 sm:px-6"
         >
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
@@ -806,7 +831,7 @@ export default function ZpayLanding({
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#002B36] sm:text-4xl">
               Perguntas frequentes
             </h2>
-          </motion.div>
+          </m.div>
 
           <div className="mt-12 space-y-3.5">
             {displayedFaqItems.map((item, i) => {
@@ -818,7 +843,12 @@ export default function ZpayLanding({
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : i)}
+                    onClick={() => {
+                      if (!isOpen) {
+                        trackEvent("faq_open", { question: item.q });
+                      }
+                      setOpenFaq(isOpen ? null : i);
+                    }}
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                   >
@@ -832,7 +862,7 @@ export default function ZpayLanding({
                   </button>
                   <AnimatePresence initial={false}>
                     {isOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -842,7 +872,7 @@ export default function ZpayLanding({
                         <p className="border-t border-[#F0ECE4] px-6 py-4 text-sm leading-relaxed text-[#4F656D] sm:text-base">
                           {item.a}
                         </p>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -853,7 +883,7 @@ export default function ZpayLanding({
 
         {/* FINAL CTA */}
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-          <motion.div
+          <m.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
@@ -883,6 +913,9 @@ export default function ZpayLanding({
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("whatsapp_click", { location: "final_cta" })
+                    }
                   >
                     <WhatsAppIcon className="h-5 w-5" />
                     Solicitar demonstração
@@ -898,6 +931,9 @@ export default function ZpayLanding({
                     href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("instagram_click", { location: "final_cta" })
+                    }
                   >
                     <InstagramIcon className="h-5 w-5 text-[#F48A42]" />
                     Acompanhar no Instagram
@@ -905,7 +941,7 @@ export default function ZpayLanding({
                 </Button>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </section>
       </main>
 
@@ -971,6 +1007,9 @@ export default function ZpayLanding({
                     href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("instagram_click", { location: "footer" })
+                    }
                     className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
                   >
                     <InstagramIcon className="h-4 w-4 text-[#F48A42]" />
@@ -982,6 +1021,9 @@ export default function ZpayLanding({
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("whatsapp_click", { location: "footer" })
+                    }
                     className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-[#F48A42]" />
@@ -1019,5 +1061,6 @@ export default function ZpayLanding({
         </div>
       </footer>
     </div>
+    </LazyMotion>
   );
 }

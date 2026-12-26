@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, Inter } from "next/font/google";
+import { GoogleAnalytics } from "@/components/google-analytics";
 import "./globals.css";
 
 const SITE_URL = "https://fraternize.com.br";
@@ -81,6 +82,7 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${inter.variable} font-sans antialiased bg-[#F7F5F2] text-[#002B36]`}
       >
+        <GoogleAnalytics />
         {children}
       </body>
     </html>
