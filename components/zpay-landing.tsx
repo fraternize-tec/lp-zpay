@@ -41,12 +41,12 @@ import { getFaqItems } from "@/lib/faq-data";
 
 const WHATSAPP_PHONE = "5561998159083";
 const WHATSAPP_MESSAGE =
-  "Olá! Quero solicitar uma demonstração do Zpay para meu evento.";
+  "Olá! Vi o site e gostaria de saber como o Zpay funciona para o meu evento.";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
   WHATSAPP_MESSAGE
 )}`;
 const WHATSAPP_STONE_MESSAGE =
-  "Olá! Quero conhecer a integração do Zpay com a maquininha da Stone para meu evento.";
+  "Olá! Vi o site e gostaria de saber como funciona o Zpay na maquininha da Stone para o meu evento.";
 const WHATSAPP_STONE_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
   WHATSAPP_STONE_MESSAGE
 )}`;
@@ -287,7 +287,7 @@ export default function ZpayLanding({
 
             <Button
               asChild
-              className="h-10 rounded-xl bg-[#CC5500] px-4 font-heading text-sm font-semibold text-white shadow-md shadow-[#CC5500]/25 transition hover:bg-[#B84B00]"
+              className="h-10 rounded-xl bg-[#B84B00] px-4 font-heading text-sm font-semibold text-white shadow-md shadow-[#B84B00]/25 transition hover:bg-[#9E4000]"
             >
               <a
                 href={WHATSAPP_URL}
@@ -356,7 +356,7 @@ export default function ZpayLanding({
                 <div className="mt-3 flex flex-col gap-2.5 border-t border-white/10 pt-3">
                   <Button
                     asChild
-                    className="h-11 w-full rounded-xl bg-[#CC5500] font-heading font-semibold text-white hover:bg-[#B84B00]"
+                    className="h-11 w-full rounded-xl bg-[#B84B00] font-heading font-semibold text-white hover:bg-[#9E4000]"
                   >
                     <a
                       href={WHATSAPP_URL}
@@ -438,7 +438,7 @@ export default function ZpayLanding({
               <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row lg:justify-start">
                 <Button
                   asChild
-                  className="h-14 w-full rounded-2xl bg-[#CC5500] px-7 font-heading text-base font-semibold text-white shadow-xl shadow-[#CC5500]/30 transition hover:-translate-y-0.5 hover:bg-[#B84B00] sm:w-auto"
+                  className="h-14 w-full rounded-2xl bg-[#B84B00] px-7 font-heading text-base font-semibold text-white shadow-xl shadow-[#B84B00]/30 transition hover:-translate-y-0.5 hover:bg-[#9E4000] sm:w-auto"
                 >
                   <a
                     href={WHATSAPP_URL}
@@ -587,7 +587,7 @@ export default function ZpayLanding({
             viewport={{ once: true, amount: 0.2 }}
             className="mx-auto max-w-2xl text-center"
           >
-            <span className="inline-block rounded-full bg-[#CC5500]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#CC5500]">
+            <span className="inline-block rounded-full bg-[#CC5500]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#A84300]">
               Simples do início ao fim
             </span>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#002B36] sm:text-4xl">
@@ -611,10 +611,10 @@ export default function ZpayLanding({
                 className="relative flex flex-col rounded-3xl border border-[#E6E0D6] bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-heading text-3xl font-extrabold text-[#CC5500]/25">
+                  <span className="font-heading text-3xl font-extrabold text-[#B84B00]">
                     {step.number}
                   </span>
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#CC5500]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#B84B00]" />
                 </div>
                 <h3 className="mt-5 font-heading text-lg font-semibold text-[#002B36]">
                   {step.title}
@@ -723,13 +723,13 @@ export default function ZpayLanding({
           >
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#CC5500]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#CC5500]">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#CC5500]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A84300]">
                   <HeartHandshake className="h-4 w-4" />
                   Quem somos
                 </div>
 
                 <h2 className="mt-4 font-heading text-3xl font-bold leading-tight tracking-tight text-[#002B36] sm:text-4xl">
-                  A <span className="text-[#CC5500]">Fraternize</span> nasceu
+                  A <span className="text-[#B84B00]">Fraternize</span> nasceu
                   com a missão de proporcionar momentos fraternos
                 </h2>
 
@@ -825,7 +825,7 @@ export default function ZpayLanding({
             viewport={{ once: true, amount: 0.2 }}
             className="text-center"
           >
-            <span className="inline-block rounded-full bg-[#CC5500]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#CC5500]">
+            <span className="inline-block rounded-full bg-[#CC5500]/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#A84300]">
               Tire suas dúvidas
             </span>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#002B36] sm:text-4xl">
@@ -907,7 +907,7 @@ export default function ZpayLanding({
               <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
                 <Button
                   asChild
-                  className="h-14 w-full rounded-2xl bg-[#CC5500] px-8 font-heading text-base font-semibold text-white shadow-xl shadow-[#CC5500]/30 transition hover:-translate-y-0.5 hover:bg-[#B84B00] sm:w-auto"
+                  className="h-14 w-full rounded-2xl bg-[#B84B00] px-8 font-heading text-base font-semibold text-white shadow-xl shadow-[#B84B00]/30 transition hover:-translate-y-0.5 hover:bg-[#9E4000] sm:w-auto"
                 >
                   <a
                     href={WHATSAPP_URL}

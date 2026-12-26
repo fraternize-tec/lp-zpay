@@ -151,7 +151,7 @@ export function StonePartnerSection({
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Button
                 asChild
-                className="h-12 rounded-2xl bg-[#00A868] px-6 font-heading text-sm font-semibold text-white shadow-lg shadow-[#00A868]/25 transition hover:-translate-y-0.5 hover:bg-[#00925A]"
+                className="h-12 rounded-2xl bg-[#007F4E] px-6 font-heading text-sm font-semibold text-white shadow-lg shadow-[#007F4E]/25 transition hover:-translate-y-0.5 hover:bg-[#006B42]"
               >
                 <a
                   href={whatsappUrl}
