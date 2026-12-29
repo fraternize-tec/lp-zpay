@@ -48,6 +48,14 @@ export default function HomePage() {
         applicationCategory: "BusinessApplication",
         operatingSystem: "Android, iOS",
         url: SITE_URL,
+        downloadUrl: [
+          "https://play.google.com/store/apps/details?id=com.fraternize.zpay",
+          "https://apps.apple.com/br/app/zpay/id6759451630",
+        ],
+        sameAs: [
+          "https://play.google.com/store/apps/details?id=com.fraternize.zpay",
+          "https://apps.apple.com/br/app/zpay/id6759451630",
+        ],
         description:
           "Sistema cashless com leitura de QR Code para eventos, com gestão de vendas em tempo real, relatórios completos e operação simplificada.",
         publisher: {

@@ -31,7 +31,12 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { InstagramIcon, WhatsAppIcon } from "@/components/brand-icons";
+import {
+  AppleIcon,
+  GooglePlayIcon,
+  InstagramIcon,
+  WhatsAppIcon,
+} from "@/components/brand-icons";
 import {
   StonePartnerLogo,
   StonePartnerSection,
@@ -53,6 +58,9 @@ const WHATSAPP_STONE_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComp
 
 const INSTAGRAM_URL = "https://www.instagram.com/zpay.fraternize/";
 const INSTAGRAM_HANDLE = "@zpay.fraternize";
+const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.fraternize.zpay";
+const APP_STORE_URL = "https://apps.apple.com/br/app/zpay/id6759451630";
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 28 },
@@ -480,6 +488,61 @@ export default function ZpayLanding({
                     {item}
                   </span>
                 ))}
+              </div>
+
+              <div className="mt-7 flex flex-col items-center gap-2.5 lg:items-start">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#9BB4BC]">
+                  Disponível para Android e iOS
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                  <a
+                    href={GOOGLE_PLAY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Baixar o Zpay no Google Play"
+                    onClick={() =>
+                      trackEvent("app_store_click", {
+                        store: "google_play",
+                        location: "hero",
+                      })
+                    }
+                    className="inline-flex items-center gap-3 rounded-xl border border-white/20 bg-[#00131A]/90 px-4 py-2.5 text-left transition hover:-translate-y-0.5 hover:border-white/40 hover:bg-[#001F2B]"
+                  >
+                    <GooglePlayIcon className="h-5 w-5 shrink-0 text-white" />
+                    <span className="flex flex-col leading-none">
+                      <span className="text-[11px] text-[#C6D8DD]">
+                        Disponível no
+                      </span>
+                      <span className="mt-1 font-heading text-sm font-semibold text-white">
+                        Google Play
+                      </span>
+                    </span>
+                  </a>
+
+                  <a
+                    href={APP_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Baixar o Zpay na App Store"
+                    onClick={() =>
+                      trackEvent("app_store_click", {
+                        store: "app_store",
+                        location: "hero",
+                      })
+                    }
+                    className="inline-flex items-center gap-3 rounded-xl border border-white/20 bg-[#00131A]/90 px-4 py-2.5 text-left transition hover:-translate-y-0.5 hover:border-white/40 hover:bg-[#001F2B]"
+                  >
+                    <AppleIcon className="h-5 w-5 shrink-0 text-white" />
+                    <span className="flex flex-col leading-none">
+                      <span className="text-[11px] text-[#C6D8DD]">
+                        Baixar na
+                      </span>
+                      <span className="mt-1 font-heading text-sm font-semibold text-white">
+                        App Store
+                      </span>
+                    </span>
+                  </a>
+                </div>
               </div>
 
               {showStonePartner && (
@@ -968,6 +1031,56 @@ export default function ZpayLanding({
                 Sistema cashless para eventos com leitura de QR Code, gestão em
                 tempo real e relatórios completos para sua organização.
               </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={GOOGLE_PLAY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Baixar o Zpay no Google Play"
+                  onClick={() =>
+                    trackEvent("app_store_click", {
+                      store: "google_play",
+                      location: "footer",
+                    })
+                  }
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#001218] px-3.5 py-2 text-left transition hover:border-white/35 hover:bg-[#00212C]"
+                >
+                  <GooglePlayIcon className="h-4 w-4 shrink-0 text-white" />
+                  <span className="flex flex-col leading-none">
+                    <span className="text-[10px] text-[#B8CDD3]">
+                      Disponível no
+                    </span>
+                    <span className="mt-0.5 font-heading text-xs font-semibold text-white">
+                      Google Play
+                    </span>
+                  </span>
+                </a>
+
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Baixar o Zpay na App Store"
+                  onClick={() =>
+                    trackEvent("app_store_click", {
+                      store: "app_store",
+                      location: "footer",
+                    })
+                  }
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-[#001218] px-3.5 py-2 text-left transition hover:border-white/35 hover:bg-[#00212C]"
+                >
+                  <AppleIcon className="h-4 w-4 shrink-0 text-white" />
+                  <span className="flex flex-col leading-none">
+                    <span className="text-[10px] text-[#B8CDD3]">
+                      Baixar na
+                    </span>
+                    <span className="mt-0.5 font-heading text-xs font-semibold text-white">
+                      App Store
+                    </span>
+                  </span>
+                </a>
+              </div>
 
               {showStonePartner && (
                 <div className="mt-6">
